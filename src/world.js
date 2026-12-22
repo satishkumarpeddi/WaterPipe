@@ -11,7 +11,7 @@ export function buildWorld(S){
    c=mix(c,vec3(.10,.30,.63),smoothstep(.22,.9,h));float s=max(dot(v,sun),0.);c+=vec3(1.,.80,.50)*(pow(s,600.)*.6+pow(s,8.)*.14);gl_FragColor=vec4(c,1.);}`}));
  W.add(sky);
  const puff=tex(256,128,g=>{const r=rng(5);for(let i=0;i<60;i++){const x=40+r()*176,y=50+r()*35,q=12+r()*30,a=g.createRadialGradient(x,y,0,x,y,q);a.addColorStop(0,'rgba(255,255,255,.35)');a.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=a;g.fillRect(x-q,y-q,2*q,2*q)}});
- const clouds=[...Array(16)].map(()=>{const s=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false,fog:false,opacity:.75}));s.position.set(-420+R()*840,90+R()*140,-320-R()*220);s.scale.set(110+R()*110,42+R()*32,1);W.add(s);return s});
+ const clouds=[...Array(16)].map(()=>{const s=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false,fog:false,opacity:.75}));s.position.set(-420+R()*840,90+R()*140,-320-R()*220);s.scale.set(110+R()*110,42+R()*32,1);W.add(s);s.userData.x=s.position.x;return s});
 
  /* ground, built around the open sump pit (x -8.6..-5.6, z -2.4..0.6) */
  const G=(x0,x1,z0,z1)=>box(W,x1-x0,.4,z1-z0,MAT.grass,(x0+x1)/2,-.22,(z0+z1)/2);
@@ -57,7 +57,7 @@ export function buildWorld(S){
   for(const x of[-1.1,1.1])for(const z of[-.8,.8])cyl(g,.34,.25,MAT.rubber,x,.34,z,'z',16);return g};
  const cars=['#d8b13a','#c4372c','#2f6fa8','#e9e7e1','#2f8f57'].map(car);
 
- return{update(t){clouds.forEach((c,i)=>c.position.x+=Math.sin(t*.02+i)*.02);
+ return{update(t){clouds.forEach((c,i)=>c.position.x=c.userData.x+t*(.6+i%3*.2));
   birds.forEach((b,i)=>{const a=t*.22+i*.19;b.position.set(Math.cos(a)*(26+i),21+i%4+Math.sin(t+i)*.5,-20+Math.sin(a)*15);b.rotation.y=-a;b.scale.y=Math.sin(t*9+i)});
   palms.forEach((p,i)=>p.rotation.z=Math.sin(t*1.3+i)*.04);
   cars.forEach((c,i)=>{const d=i%2?-1:1;c.position.set(d*(((i*27+t*(5+i*.7))%130)-65),0,d>0?11.4:14.6);c.rotation.y=d>0?0:Math.PI})}};
