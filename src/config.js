@@ -1,9 +1,9 @@
 /* Every constant of the film. 1 unit = 1 metre. Frame space is 720 x 1280. */
 export const W=720,H=1280;
-/* captions: baseline at 85% of the height (the earlier film had 83%). Raise or lower with y. */
-export const CAPTION={y:1090,px:44,max:648,hi:'#FC8624'};
+/* captions: baseline at 87.5% of the height (was 85%). Raise or lower with y. */
+export const CAPTION={y:1120,px:44,max:648,hi:'#FC8624'};
 /* host kept under the caption line; heights in frame pixels */
-export const HOST_SCALE=.78,HOST_FULL=216,HOST_BUST=178,HOST_SIT=165,HOST_X=[150,570];
+export const HOST_SCALE=.6,HOST_FULL=216,HOST_BUST=178,HOST_SIT=165,HOST_X=[150,570];
 export const HANDLE='@SatishKumarPeddi',WATERMARK=false;
 export const DISSOLVE=.5,TAIL=2;
 /* building and tank */
