@@ -38,8 +38,8 @@ async function start(){
   for(const[x,y,z,ry=0]of places){const g=add(scene,new T.Group(),x,y,z),copy=m.clone();g.rotation.y=ry;g.scale.setScalar(s);copy.position.set(-c.x,-b.min.y,-c.z);g.add(copy)}};
  await Promise.all([
   model('water_pump',.6,[[-4.9,.3,-.7]]),
-  model('three-storey-house',10,[[-17,0,-9],[19,0,-14,-.3],[-24,0,24,Math.PI]]),
-  model('modern-two-story-house',7,[[16,0,1,-.2],[-18,0,4,.25],[17,0,25,Math.PI]]),
+  model('three-storey-house',10,[[-17,0,-9],[19,0,-14,-.3],[-30,0,34,Math.PI]]),
+  model('modern-two-story-house',7,[[16,0,1,-.2],[-18,0,4,.25],[26,0,34,Math.PI]]),
   model('old_office_building',18,[[-34,0,-18,.3],[36,0,-24,-.4]]),
  ]);
  const font=new FontFace('TE',`url(${A.font})`);await font.load();document.fonts.add(font);

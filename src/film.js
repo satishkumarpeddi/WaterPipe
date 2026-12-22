@@ -40,7 +40,7 @@ export function state(tl,t){
  const all=sm(T0(11),T0(11)+.5,t)*(1-sm(T1(13)-.3,T1(13),t));
  const jet=[Math.max(at(1,1)*within(1),within(10),all),all,all];
  return{t,level,pump,lift,jet,
-  wallA:1-Math.max(within(1,3),within(9,13)),tankA:1-.65*within(5,9),
+  wallA:1-Math.max(1-sm(T1(3)-.4,T1(3),t),within(9,13)),tankA:1-.65*within(5,9),
   open:Math.max(tap,...jet),drawn:pump*sm(pumpOn,pumpOff,t),
   spin:14*Math.max(0,Math.min(t,pumpOff)-pumpOn),over:0,
   gravity:within(7,8),push:within(9),vent:within(8)};

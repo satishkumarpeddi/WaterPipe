@@ -35,12 +35,12 @@ export function buildWorld(S){
  const blocks=[];
  for(let row=0;row<11;row++)for(let i=0;i<34;i++){const x=-264+i*16+R()*7,z=-34-row*19-R()*8;if(x<-18&&x>-56&&z>-44)continue;
   blocks.push({x,z,w:5+R()*5,h:3.4+R()*(row>4?13:7),d:5+R()*4,i:(row*3+i)%7})}
- for(let i=0;i<40;i++){const x=-240+i*12+R()*5;blocks.push({x,z:27+R()*24,w:6+R()*4,h:3.4+R()*6,d:6,i:i%7})}
+ for(let i=0;i<40;i++){const x=-240+i*12+R()*5;blocks.push({x,z:36+R()*20,w:6+R()*4,h:3.4+R()*6,d:6,i:i%7})}
  skins.forEach((m,i)=>instances(W,new T.BoxGeometry(1,1,1),m,blocks.filter(b=>b.i==i).map(b=>({p:[b.x,b.h/2,b.z],s:[b.w,b.h,b.d]}))));
  instances(W,new T.BoxGeometry(1,1,1),MAT.conc,blocks.map(b=>({p:[b.x,b.h+.15,b.z],s:[b.w+.4,.3,b.d+.4]})));
  instances(W,new T.CylinderGeometry(.8,.85,1.5,12),M('#22262b',.2,.5),blocks.map(b=>({p:[b.x+b.w*.22,b.h+1.05,b.z]})));
  /* trees */
- const trees=[...Array(520)].map(()=>{let x=-220+R()*440,z=-200+R()*260;if(Math.abs(x)<20&&z>-14&&z<22)x+=x<0?-22:22;if(z>8&&z<20)z=24;return{x,z,s:.7+R()*.9}});
+ const trees=[...Array(520)].map(()=>{let x=-220+R()*440,z=-200+R()*260;if(Math.abs(x)<20&&z>-14&&z<40)x+=x<0?-22:22;if(z>8&&z<20)z=24;return{x,z,s:.7+R()*.9}});
  instances(W,new T.CylinderGeometry(.12,.2,2,6),MAT.wood,trees.map(t=>({p:[t.x,t.s,t.z],s:[t.s,t.s,t.s]})));
  for(const[c,dy,k]of[['#3f6d2c',2.6,1.3],['#5c8a36',3.3,.95]])instances(W,new T.IcosahedronGeometry(1,1),M(c,0,.95),trees.map(t=>({p:[t.x,dy*t.s,t.z],s:[k*t.s,k*t.s*.85,k*t.s]})));
  /* palms beside the house */
