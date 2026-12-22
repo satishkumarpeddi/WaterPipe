@@ -1,0 +1,3 @@
+{"name":"waterpipe","private":true,"type":"module",
+ "scripts":{"build":"node build.mjs","test":"node scripts/dryrun.mjs"},
+ "dependencies":{"three":"0.170.0","esbuild":"0.24.0","@fontsource/noto-sans-telugu":"5.1.0"}}
